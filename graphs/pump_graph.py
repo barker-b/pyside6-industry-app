@@ -17,3 +17,4 @@ class PumpGraph(SecondPanel):
         layout.addWidget(self.mot_graph)
 
         self.setLayout(layout)
+        

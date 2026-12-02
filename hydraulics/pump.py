@@ -71,11 +71,11 @@ class Pump(SecondPanel):
 
         # Window layout
         mainLayout = QVBoxLayout()
-        mainLayout.addWidget(self.title)
-        mainLayout.addLayout(self.inputLayout)
-        mainLayout.addWidget(self.output)
-        mainLayout.addLayout(buttonLayout)
-        mainLayout.addLayout(graphLayout)
+        mainLayout.addWidget(self.title, 10)
+        mainLayout.addLayout(self.inputLayout, 10)
+        mainLayout.addWidget(self.output, 10)
+        mainLayout.addLayout(buttonLayout, 10)
+        mainLayout.addLayout(graphLayout, 60)
 
         self.setLayout(mainLayout)
 

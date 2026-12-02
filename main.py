@@ -94,23 +94,23 @@ class MainWindow(QMainWindow):
         self.tool_bar.setMovable(True)
         self.addToolBar(self.tool_bar)
 
-        self.hydraulicsAction = QAction(self)
-        self.hydraulicsAction.triggered.connect(
+        self.hydraulics_action = QAction(self)
+        self.hydraulics_action.triggered.connect(
             lambda: self.stackLayout.setCurrentWidget(self.hydraulicPanel)
         )
-        self.tool_bar.addAction(self.hydraulicsAction)
+        self.tool_bar.addAction(self.hydraulics_action)
 
-        self.electricalAction = QAction("Electrical", self)
-        self.electricalAction.triggered.connect(
+        self.electrical_action = QAction("Electrical", self)
+        self.electrical_action.triggered.connect(
             lambda: self.stackLayout.setCurrentWidget(self.electricPanel)
         )      
-        self.tool_bar.addAction(self.electricalAction)
+        self.tool_bar.addAction(self.electrical_action)
 
-        self.formulaAction = QAction("Formulas", self,)
-        self.formulaAction.triggered.connect(
+        self.formula_action = QAction("Formulas", self,)
+        self.formula_action.triggered.connect(
             lambda: self.stackLayout.setCurrentWidget(self.formulaPanel)
         )
-        self.tool_bar.addAction(self.formulaAction)
+        self.tool_bar.addAction(self.formula_action)
 
         # Central widget
         central_widget = QWidget()
@@ -148,62 +148,43 @@ class MainWindow(QMainWindow):
         pass
 
 
-    menus = {}
-
-    actions = {}
     
     def updateLanguage(self):
-        self.file_menu.setTitle(
-            lang_manager.get_text('file')
-        )
-        self.language_menu.setTitle(
-            lang_manager.get_text('language')
-        )
-        self.theme_menu.setTitle(
-            lang_manager.get_text('theme')
-        )
-        self.unit_menu.setTitle(
-            lang_manager.get_text('units')
-        )
-        self.english_action.setText(
-            lang_manager.get_text('english')
-        )
-        self.spanish_action.setText(
-            lang_manager.get_text('spanish')
-        )
-        self.german_action.setText(
-            lang_manager.get_text('german')
-        )
-        self.russian_action.setText(
-            lang_manager.get_text('russian')
-        )
-        self.chinese_action.setText(
-            lang_manager.get_text('chinese')
-        )
-        self.standard_action.setText(
-            lang_manager.get_text('dumb')
-        )
-        self.metric_action.setText(
-            lang_manager.get_text('metric')
-        )
-        self.light_action.setText(
-            lang_manager.get_text('light')
-        )
-        self.dark_action.setText(
-            lang_manager.get_text('dark')
-        )
-        self.blue_action.setText(
-            lang_manager.get_text('blue')
-        )
-        self.hydraulicsAction.setText(
-            lang_manager.get_text('hydraulics')
-        )
-        self.electricalAction.setText(
-            lang_manager.get_text('electrical')
-        )
-        self.formulaAction.setText(
-            lang_manager.get_text('formulas')
-        )
+        set_titles = {
+            self.file_menu: 'file',
+            self.language_menu: 'language',
+            self.theme_menu: 'theme',
+            self.unit_menu: 'units',
+        }
+
+        for key, value in set_titles.items():
+            key.setTitle(
+                lang_manager.get_text(value)
+            )
+
+        set_texts = {
+            self.english_action: 'english',
+            self.spanish_action: 'spanish',
+            self.german_action: 'german',
+            self.russian_action: 'russian',
+            self.chinese_action: 'chinese',
+            self.standard_action: 'dumb',
+            self.metric_action: 'metric',
+            self.light_action: 'light',
+            self.dark_action: 'dark',
+            self.blue_action: 'blue',
+            self.hydraulics_action: 'hydraulics',
+            self.electrical_action: 'electrical',
+            self.formula_action: 'formulas',
+        }
+
+        for key, value in set_texts.items():
+            key.setText(
+                lang_manager.get_text(value)
+            )
+
+
+    print("Hello world!")
 
 
 if __name__ == "__main__":
